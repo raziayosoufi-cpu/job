@@ -1,0 +1,1445 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarah Johnson - Senior Frontend Developer - JobHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables */
+        :root {
+            --primary-color: #a1887f; /* smoky pink */
+            --secondary-color: #212121; /* dark gray/black */
+            --accent-color: #f8bbd0; /* light pink */
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: #f5f5f5;
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(161, 136, 127, 0.9), rgba(33, 33, 33, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+        }
+
+        .page-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .candidate-header-info {
+            flex: 1;
+            display: flex;
+            align-items: flex-start;
+            gap: 30px;
+        }
+
+        .candidate-avatar-large {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 4rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 5px solid white;
+        }
+
+        .candidate-details h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .candidate-details p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .candidate-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-item i {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+
+        .availability-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(76, 175, 80, 0.2);
+            color: #4caf50;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .availability-badge .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #4caf50;
+        }
+
+        .candidate-header-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        .share-candidate {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .share-candidate a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .share-candidate a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb a {
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-color);
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+            opacity: 0.7;
+        }
+
+        /* Candidate Details */
+        .candidate-details-section {
+            padding: 80px 0;
+        }
+
+        .details-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .candidate-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .content-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .content-section ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .experience-item {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .experience-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .experience-company {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .experience-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .skill-tag {
+            background-color: #f0f0f0;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: #666;
+            transition: var(--transition);
+        }
+
+        .skill-tag:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .candidate-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .candidate-overview {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .overview-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .overview-item:last-child {
+            border-bottom: none;
+        }
+
+        .overview-label {
+            color: #666;
+        }
+
+        .overview-value {
+            font-weight: 500;
+        }
+
+        .salary {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+        }
+
+        .contact-details h4 {
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .social-links-sidebar {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links-sidebar a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            transition: var(--transition);
+            color: #666;
+        }
+
+        .social-links-sidebar a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(161, 136, 127, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Similar Candidates */
+        .similar-candidates {
+            background-color: #f5f5f5;
+            padding: 80px 0;
+        }
+
+        .candidates-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .candidate-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .candidate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .candidate-avatar-small {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 30px auto 20px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .candidate-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .candidate-info p {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .candidate-info .location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .candidate-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+
+        .skill-tag-small {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 80px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: transparent;
+                padding: 10px 0 10px 20px;
+                display: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .page-header-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .candidate-header-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .candidate-header-actions {
+                width: 100%;
+            }
+
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+
+            .candidate-sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .candidate-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .experience-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Job<span>Hub</span></a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="find job.html" class="nav-link">Find Job</a>
+                </li>
+                <li class="nav-item">
+                    <a href="employers.html" class="nav-link">Employers</a>
+                </li>
+                <li class="nav-item">
+                    <a href="candidates.html" class="nav-link active">Candidates</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html" class="dropdown-item">About</a></li>
+                        <li><a href="pricing.html" class="dropdown-item">Pricing</a></li>
+                        <li><a href="faq.html" class="dropdown-item">FAQ</a></li>
+                        <li><a href="terms.html" class="dropdown-item">Terms</a></li>
+                        <li><a href="contact.html" class="dropdown-item">Contact</a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <a href="candidates.html">Candidates</a>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <span>Sarah Johnson</span>
+            </div>
+            
+            <div class="page-header-content">
+                <div class="candidate-header-info">
+                    <div class="candidate-avatar-large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="candidate-details">
+                        <h1>Sarah Johnson</h1>
+                        <p>Senior Frontend Developer</p>
+                        
+                        <div class="candidate-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>San Francisco, California</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-briefcase"></i>
+                                <span>5+ years experience</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Bachelor's in Computer Science</span>
+                            </div>
+                        </div>
+                        
+                        <div class="availability-badge">
+                            <span class="dot"></span>
+                            <span>Available for new opportunities</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="candidate-header-actions">
+                    <div class="action-buttons">
+                        <a href="#contact" class="btn btn-block">Contact Candidate</a>
+                        <button class="btn btn-outline btn-block" id="save-candidate-btn">
+                            <i class="far fa-bookmark"></i> Save Profile
+                        </button>
+                    </div>
+                    
+                    <div class="share-candidate">
+                        <span>Share:</span>
+                        <a href="candidates.html"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="candidates.html"><i class="fab fa-twitter"></i></a>
+                        <a href="candidates.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="candidates.html"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Candidate Details -->
+    <section class="candidate-details-section">
+        <div class="container">
+            <div class="details-container">
+                <div class="candidate-content">
+                    <div class="content-section">
+                        <h3>About Me</h3>
+                        <p>I'm a passionate frontend developer with over 5 years of experience building responsive and user-friendly web applications. I specialize in React, JavaScript, and modern CSS, with a strong focus on creating seamless user experiences.</p>
+                        <p>Throughout my career, I've worked with both startups and established companies, contributing to projects that serve millions of users. I'm passionate about clean code, performance optimization, and staying up-to-date with the latest web technologies.</p>
+                        <p>When I'm not coding, I enjoy contributing to open-source projects, attending tech meetups, and mentoring junior developers. I'm always looking for new challenges and opportunities to grow as a developer.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Work Experience</h3>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <div>
+                                    <div class="experience-title">Senior Frontend Developer</div>
+                                    <div class="experience-company">TechCorp Inc.</div>
+                                </div>
+                                <div class="experience-date">2020 - Present</div>
+                            </div>
+                            <p>Led the frontend development of a SaaS platform serving over 50,000 users. Implemented new features using React and Redux, improved application performance by 40%, and mentored 3 junior developers.</p>
+                            <div class="skills-container">
+                                <span class="skill-tag">React</span>
+                                <span class="skill-tag">Redux</span>
+                                <span class="skill-tag">TypeScript</span>
+                                <span class="skill-tag">SASS</span>
+                                <span class="skill-tag">Jest</span>
+                            </div>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <div>
+                                    <div class="experience-title">Frontend Developer</div>
+                                    <div class="experience-company">WebSolutions LLC</div>
+                                </div>
+                                <div class="experience-date">2018 - 2020</div>
+                            </div>
+                            <p>Developed and maintained multiple client websites and web applications. Collaborated with designers to implement responsive UI designs and worked closely with backend developers to integrate APIs.</p>
+                            <div class="skills-container">
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">Vue.js</span>
+                                <span class="skill-tag">HTML5</span>
+                                <span class="skill-tag">CSS3</span>
+                                <span class="skill-tag">REST APIs</span>
+                            </div>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <div>
+                                    <div class="experience-title">Junior Web Developer</div>
+                                    <div class="experience-company">Digital Creations</div>
+                                </div>
+                                <div class="experience-date">2017 - 2018</div>
+                            </div>
+                            <p>Started my career building websites for small businesses. Gained experience in HTML, CSS, JavaScript, and WordPress development while working on various projects across different industries.</p>
+                            <div class="skills-container">
+                                <span class="skill-tag">HTML</span>
+                                <span class="skill-tag">CSS</span>
+                                <span class="skill-tag">JavaScript</span>
+                                <span class="skill-tag">WordPress</span>
+                                <span class="skill-tag">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Education</h3>
+                        
+                        <div class="experience-item">
+                            <div class="experience-header">
+                                <div>
+                                    <div class="experience-title">Bachelor of Science in Computer Science</div>
+                                    <div class="experience-company">University of California, Berkeley</div>
+                                </div>
+                                <div class="experience-date">2013 - 2017</div>
+                            </div>
+                            <p>Graduated with honors. Focused on software engineering, algorithms, and human-computer interaction. Completed senior project on developing an accessible web application for visually impaired users.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Skills & Expertise</h3>
+                        <div class="skills-container">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">SASS</span>
+                            <span class="skill-tag">Redux</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">Responsive Design</span>
+                            <span class="skill-tag">Web Performance</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Jest</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">GraphQL</span>
+                            <span class="skill-tag">Webpack</span>
+                            <span class="skill-tag">Agile Methodology</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="candidate-sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Candidate Overview</h3>
+                        <div class="candidate-overview">
+                            <div class="overview-item">
+                                <span class="overview-label">Experience Level</span>
+                                <span class="overview-value">Senior</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Availability</span>
+                                <span class="overview-value">Immediately</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Preferred Location</span>
+                                <span class="overview-value">San Francisco, CA or Remote</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Employment Type</span>
+                                <span class="overview-value">Full-time, Contract</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Expected Salary</span>
+                                <span class="overview-value salary">$120,000 - $140,000</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Visa Sponsorship</span>
+                                <span class="overview-value">Not Required</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Contact Information</h3>
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Email</h4>
+                                    <p>sarah.johnson@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Phone</h4>
+                                    <p>(415) 555-0123</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>Location</h4>
+                                    <p>San Francisco, California</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links-sidebar">
+                            <a href="candidates.html"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="candidates.html"><i class="fab fa-github"></i></a>
+                            <a href="candidates.html"><i class="fab fa-twitter"></i></a>
+                            <a href="candidates.html"><i class="fab fa-codepen"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget" id="contact">
+                        <h3 class="widget-title">Contact Candidate</h3>
+                        <div class="contact-form">
+                            <form id="candidate-contact-form">
+                                <div class="form-group">
+                                    <label for="name">Your Name</label>
+                                    <input type="text" id="name" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Your Email</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="company">Company</label>
+                                    <input type="text" id="company" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label for="message">Message</label>
+                                    <textarea id="message" class="form-control" placeholder="Tell Sarah about the opportunity..." required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-block">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Similar Candidates -->
+    <section class="similar-candidates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Similar Candidates</h2>
+                <p>Explore other talented professionals with similar skills</p>
+            </div>
+            
+            <div class="candidates-container">
+                <!-- Candidate 1 -->
+                <div class="candidate-card animate-fadeIn">
+                    <div class="candidate-avatar-small">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="candidate-info">
+                        <h3>Michael Chen</h3>
+                        <p>Frontend Developer</p>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i> New York, NY
+                        </div>
+                        <div class="candidate-skills">
+                            <span class="skill-tag-small">React</span>
+                            <span class="skill-tag-small">JavaScript</span>
+                            <span class="skill-tag-small">TypeScript</span>
+                        </div>
+                        <a href="single-candidate.html" class="btn">View Profile</a>
+                    </div>
+                </div>
+                
+                <!-- Candidate 2 -->
+                <div class="candidate-card animate-fadeIn">
+                    <div class="candidate-avatar-small">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="candidate-info">
+                        <h3>Jessica Williams</h3>
+                        <p>UI/UX Developer</p>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i> Austin, TX
+                        </div>
+                        <div class="candidate-skills">
+                            <span class="skill-tag-small">Vue.js</span>
+                            <span class="skill-tag-small">CSS</span>
+                            <span class="skill-tag-small">Figma</span>
+                        </div>
+                        <a href="single-candidate.html" class="btn">View Profile</a>
+                    </div>
+                </div>
+                
+                <!-- Candidate 3 -->
+                <div class="candidate-card animate-fadeIn">
+                    <div class="candidate-avatar-small">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="candidate-info">
+                        <h3>David Kim</h3>
+                        <p>Full Stack Developer</p>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i> Seattle, WA
+                        </div>
+                        <div class="candidate-skills">
+                            <span class="skill-tag-small">React</span>
+                            <span class="skill-tag-small">Node.js</span>
+                            <span class="skill-tag-small">MongoDB</span>
+                        </div>
+                        <a href="single-candidate.html" class="btn">View Profile</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>JobHub</h3>
+                    <p>Connecting talented professionals with top companies worldwide.</p>
+                    <div class="social-links">
+                        <a href="candidates.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="candidates.html"><i class="fab fa-twitter"></i></a>
+                        <a href="candidates.html"><i class="fab fa-instagram"></i></a>
+                        <a href="candidates.html"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Candidates</h3>
+                    <ul>
+                        <li><a href="candidates.html">Browse Jobs</a></li>
+                        <li><a href="candidates.html">Browse Categories</a></li>
+                        <li><a href="candidates.html">Candidate Dashboard</a></li>
+                        <li><a href="candidates.html">Job Alerts</a></li>
+                        <li><a href="candidates.html">My Bookmarks</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Employers</h3>
+                    <ul>
+                        <li><a href="candidates.html">Browse Candidates</a></li>
+                        <li><a href="candidates.html">Employer Dashboard</a></li>
+                        <li><a href="candidates.html">Add Job</a></li>
+                        <li><a href="candidates.html">Job Packages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, New York, NY</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@jobhub.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 JobHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Dropdown toggle for mobile
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('.nav-link');
+            
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Save candidate functionality
+        const saveCandidateBtn = document.getElementById('save-candidate-btn');
+        saveCandidateBtn.addEventListener('click', () => {
+            const icon = saveCandidateBtn.querySelector('i');
+            if (saveCandidateBtn.classList.contains('saved')) {
+                saveCandidateBtn.classList.remove('saved');
+                saveCandidateBtn.innerHTML = '<i class="far fa-bookmark"></i> Save Profile';
+                showNotification('Candidate removed from your saved list');
+            } else {
+                saveCandidateBtn.classList.add('saved');
+                saveCandidateBtn.innerHTML = '<i class="fas fa-bookmark"></i> Saved';
+                showNotification('Candidate saved to your list');
+            }
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('candidate-contact-form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            showNotification('Your message has been sent to Sarah Johnson');
+            contactForm.reset();
+        });
+
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--primary-color);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 4px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                z-index: 10000;
+                transition: all 0.3s ease;
+                transform: translateX(100%);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.candidate-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

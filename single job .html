@@ -1,0 +1,1285 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Senior Frontend Developer - JobHub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables */
+        :root {
+            --primary-color: #a1887f; /* smoky pink */
+            --secondary-color: #212121; /* dark gray/black */
+            --accent-color: #f8bbd0; /* light pink */
+            --text-light: #f5f5f5;
+            --text-dark: #333;
+            --transition: all 0.3s ease;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-item {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: var(--transition);
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            transition: var(--transition);
+        }
+
+        .dropdown-item:hover {
+            background-color: #f5f5f5;
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(135deg, rgba(161, 136, 127, 0.9), rgba(33, 33, 33, 0.9)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+        }
+
+        .page-header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .job-header-info {
+            flex: 1;
+        }
+
+        .job-header-info h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .company-info {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .company-logo-large {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: var(--primary-color);
+            font-size: 2rem;
+        }
+
+        .company-details h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .company-details p {
+            opacity: 0.9;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .meta-item i {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+
+        .job-header-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 200px;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        .share-job {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .share-job a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .share-job a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .breadcrumb a {
+            transition: var(--transition);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--accent-color);
+        }
+
+        .breadcrumb span {
+            margin: 0 10px;
+            opacity: 0.7;
+        }
+
+        /* Job Details */
+        .job-details {
+            padding: 80px 0;
+        }
+
+        .details-container {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 40px;
+        }
+
+        .job-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-section {
+            margin-bottom: 40px;
+        }
+
+        .content-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .content-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .content-section p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .content-section ul {
+            list-style-type: disc;
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .content-section li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+
+        .job-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .sidebar-widget {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .widget-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .widget-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .job-overview {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .overview-item {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .overview-item:last-child {
+            border-bottom: none;
+        }
+
+        .overview-label {
+            color: #666;
+        }
+
+        .overview-value {
+            font-weight: 500;
+        }
+
+        .salary {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .company-card {
+            text-align: center;
+        }
+
+        .company-logo-sidebar {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+        }
+
+        .company-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .company-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .company-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .view-company {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Related Jobs */
+        .related-jobs {
+            background-color: #f5f5f5;
+            padding: 80px 0;
+        }
+
+        .jobs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .job-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .job-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .company-logo-small {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            background-color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        .job-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .job-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .job-body {
+            padding: 20px;
+        }
+
+        .job-meta-small {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .job-meta-small span {
+            display: flex;
+            align-items: center;
+        }
+
+        .job-meta-small i {
+            margin-right: 5px;
+        }
+
+        .job-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: #f0f0f0;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .job-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .salary-small {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 80px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+            opacity: 0.8;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: white;
+                width: 100%;
+                text-align: center;
+                transition: var(--transition);
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: transparent;
+                padding: 10px 0 10px 20px;
+                display: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .page-header-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .job-header-actions {
+                width: 100%;
+            }
+
+            .details-container {
+                grid-template-columns: 1fr;
+            }
+
+            .job-sidebar {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .job-meta {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .company-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Job<span>Hub</span></a>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="find job.html" class="nav-link">Find Job</a>
+                </li>
+                <li class="nav-item">
+                    <a href="employers.html" class="nav-link">Employers</a>
+                </li>
+                <li class="nav-item">
+                    <a href="candidates.html" class="nav-link">Candidates</a>
+                </li>
+                <li class="nav-item">
+                    <a href="blog.html" class="nav-link">Blog</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li><a href="about.html" class="dropdown-item">About</a></li>
+                        <li><a href="pricing.html" class="dropdown-item">Pricing</a></li>
+                        <li><a href="faq.html" class="dropdown-item">FAQ</a></li>
+                        <li><a href="terms.html" class="dropdown-item">Terms</a></li>
+                        <li><a href="contact.html" class="dropdown-item">Contact</a></li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <a href="find-job.html">Find Job</a>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <a href="#">Technology</a>
+                <span><i class="fas fa-chevron-right"></i></span>
+                <span>Senior Frontend Developer</span>
+            </div>
+            
+            <div class="page-header-content">
+                <div class="job-header-info">
+                    <h1>Senior Frontend Developer</h1>
+                    
+                    <div class="company-info">
+                        <div class="company-logo-large">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="company-details">
+                            <h2>Google</h2>
+                            <p>Mountain View, California • Technology</p>
+                        </div>
+                    </div>
+                    
+                    <div class="job-meta">
+                        <div class="meta-item">
+                            <i class="far fa-clock"></i>
+                            <span>Full Time</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span>5+ years experience</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Bachelor's Degree</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Remote Possible</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="far fa-calendar"></i>
+                            <span>Posted 2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="job-header-actions">
+                    <div class="action-buttons">
+                        <a href="#apply" class="btn btn-block">Apply Now</a>
+                        <button class="btn btn-outline btn-block" id="save-job-btn">
+                            <i class="far fa-bookmark"></i> Save Job
+                        </button>
+                    </div>
+                    
+                    <div class="share-job">
+                        <span>Share:</span>
+                        <a href="find job.html"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="find job.html"><i class="fab fa-twitter"></i></a>
+                        <a href="find job.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="find job.html"><i class="fas fa-link"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Job Details -->
+    <section class="job-details">
+        <div class="container">
+            <div class="details-container">
+                <div class="job-content">
+                    <div class="content-section">
+                        <h3>Job Description</h3>
+                        <p>We are looking for a skilled Senior Frontend Developer to join our dynamic team. In this role, you will be responsible for developing and implementing user interface components using React.js concepts and workflows such as Redux, Flux, and Webpack.</p>
+                        <p>You will also be responsible for profiling and improving front-end performance and documenting our front-end codebase. The ideal candidate will have experience building complex web applications and a strong understanding of JavaScript, CSS, and HTML.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Key Responsibilities</h3>
+                        <ul>
+                            <li>Develop new user-facing features using React.js</li>
+                            <li>Build reusable components and front-end libraries for future use</li>
+                            <li>Translate designs and wireframes into high-quality code</li>
+                            <li>Optimize components for maximum performance across a vast array of web-capable devices and browsers</li>
+                            <li>Collaborate with product team and graphic designers</li>
+                            <li>Learn and understand user interactions</li>
+                            <li>Develop a flexible and well-structured front-end architecture</li>
+                            <li>Participate in code reviews and provide constructive feedback</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3>Requirements</h3>
+                        <ul>
+                            <li>5+ years of experience in frontend development</li>
+                            <li>Strong proficiency in JavaScript, including DOM manipulation and the JavaScript object model</li>
+                            <li>Thorough understanding of React.js and its core principles</li>
+                            <li>Experience with popular React.js workflows (such as Flux or Redux)</li>
+                            <li>Familiarity with newer specifications of EcmaScript</li>
+                            <li>Experience with data structure libraries (e.g., Immutable.js)</li>
+                            <li>Knowledge of isomorphic React is a plus</li>
+                            <li>Familiarity with RESTful APIs</li>
+                            <li>Knowledge of modern authorization mechanisms, such as JSON Web Token</li>
+                            <li>Familiarity with modern front-end build pipelines and tools</li>
+                            <li>Experience with common front-end development tools such as Babel, Webpack, NPM, etc.</li>
+                            <li>A knack for benchmarking and optimization</li>
+                            <li>Familiarity with code versioning tools (such as Git)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section" id="apply">
+                        <h3>How to Apply</h3>
+                        <p>If you're interested in this position, please submit your resume and a cover letter explaining why you'd be a great fit for this role. We review applications on a rolling basis and will contact qualified candidates for interviews.</p>
+                        <p>Google is proud to be an equal opportunity workplace and is an affirmative action employer. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability, gender identity or Veteran status.</p>
+                        
+                        <div style="margin-top: 30px;">
+                            <a href="#" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="job-sidebar">
+                    <div class="sidebar-widget">
+                        <h3 class="widget-title">Job Overview</h3>
+                        <div class="job-overview">
+                            <div class="overview-item">
+                                <span class="overview-label">Posted Date</span>
+                                <span class="overview-value">March 15, 2023</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Location</span>
+                                <span class="overview-value">Mountain View, CA</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Job Type</span>
+                                <span class="overview-value">Full Time</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Category</span>
+                                <span class="overview-value">Technology</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Experience</span>
+                                <span class="overview-value">5+ Years</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Salary</span>
+                                <span class="overview-value salary">$120,000 - $150,000</span>
+                            </div>
+                            <div class="overview-item">
+                                <span class="overview-label">Application Deadline</span>
+                                <span class="overview-value">April 15, 2023</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget company-card">
+                        <div class="company-logo-sidebar">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <h3>Google</h3>
+                        <p>Organize the world's information and make it universally accessible and useful.</p>
+                        
+                        <div class="company-stats">
+                            <div class="stat">
+                                <div class="stat-value">50+</div>
+                                <div class="stat-label">Open Jobs</div>
+                            </div>
+                            <div class="stat">
+                                <div class="stat-value">150k</div>
+                                <div class="stat-label">Employees</div>
+                            </div>
+                        </div>
+                        
+                        <a href="single-employer.html" class="btn btn-outline view-company">View Company</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Related Jobs -->
+    <section class="related-jobs">
+        <div class="container">
+            <div class="section-title">
+                <h2>Related Jobs</h2>
+                <p>Check out these similar positions that might interest you</p>
+            </div>
+            
+            <div class="jobs-container">
+                <!-- Related Job 1 -->
+                <div class="job-card animate-fadeIn">
+                    <div class="job-header">
+                        <div class="company-logo-small">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <div class="job-info">
+                            <h3>Frontend Engineer</h3>
+                            <p>Microsoft</p>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <div class="job-meta-small">
+                            <span><i class="fas fa-map-marker-alt"></i> Redmond, WA</span>
+                            <span><i class="far fa-clock"></i> Full Time</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">TypeScript</span>
+                            <span class="tag">CSS</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="salary-small">$110,000 - $140,000</span>
+                            <a href="find job.html" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Job 2 -->
+                <div class="job-card animate-fadeIn">
+                    <div class="job-header">
+                        <div class="company-logo-small">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <div class="job-info">
+                            <h3>UI Developer</h3>
+                            <p>Apple</p>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <div class="job-meta-small">
+                            <span><i class="fas fa-map-marker-alt"></i> Cupertino, CA</span>
+                            <span><i class="far fa-clock"></i> Full Time</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">HTML/CSS</span>
+                            <span class="tag">UI/UX</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="salary-small">$115,000 - $145,000</span>
+                            <a href="find job.html" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Related Job 3 -->
+                <div class="job-card animate-fadeIn">
+                    <div class="job-header">
+                        <div class="company-logo-small">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="job-info">
+                            <h3>React Developer</h3>
+                            <p>Meta</p>
+                        </div>
+                    </div>
+                    <div class="job-body">
+                        <div class="job-meta-small">
+                            <span><i class="fas fa-map-marker-alt"></i> Menlo Park, CA</span>
+                            <span><i class="far fa-clock"></i> Full Time</span>
+                        </div>
+                        <div class="job-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Redux</span>
+                            <span class="tag">GraphQL</span>
+                        </div>
+                        <div class="job-footer">
+                            <span class="salary-small">$125,000 - $155,000</span>
+                            <a href="find job.html" class="btn">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>JobHub</h3>
+                    <p>Connecting talented professionals with top companies worldwide.</p>
+                    <div class="social-links">
+                        <a href="find job.html"><i class="fab fa-facebook-f"></i></a>
+                        <a href="find job.html"><i class="fab fa-twitter"></i></a>
+                        <a href="find job.html"><i class="fab fa-instagram"></i></a>
+                        <a href="find job.html"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Candidates</h3>
+                    <ul>
+                        <li><a href="find job.html">Browse Jobs</a></li>
+                        <li><a href="find job.html">Browse Categories</a></li>
+                        <li><a href="find job.html">Candidate Dashboard</a></li>
+                        <li><a href="find job.html">Job Alerts</a></li>
+                        <li><a href="find job.html">My Bookmarks</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>For Employers</h3>
+                    <ul>
+                        <li><a href="find job.html">Browse Candidates</a></li>
+                        <li><a href="find job.html">Employer Dashboard</a></li>
+                        <li><a href="find job.html">Add Job</a></li>
+                        <li><a href="find job.html">Job Packages</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, New York, NY</li>
+                        <li><i class="fas fa-phone"></i> +1 234 567 8900</li>
+                        <li><i class="fas fa-envelope"></i> info@jobhub.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 JobHub. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Dropdown toggle for mobile
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('.nav-link');
+            
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 992) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Save job functionality
+        const saveJobBtn = document.getElementById('save-job-btn');
+        saveJobBtn.addEventListener('click', () => {
+            const icon = saveJobBtn.querySelector('i');
+            if (saveJobBtn.classList.contains('saved')) {
+                saveJobBtn.classList.remove('saved');
+                saveJobBtn.innerHTML = '<i class="far fa-bookmark"></i> Save Job';
+                // Show notification
+                showNotification('Job removed from saved jobs');
+            } else {
+                saveJobBtn.classList.add('saved');
+                saveJobBtn.innerHTML = '<i class="fas fa-bookmark"></i> Saved';
+                // Show notification
+                showNotification('Job saved successfully');
+            }
+        });
+
+        // Notification function
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background-color: var(--primary-color);
+                color: white;
+                padding: 15px 25px;
+                border-radius: 4px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+                z-index: 10000;
+                transition: all 0.3s ease;
+                transform: translateX(100%);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Animate out and remove
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.job-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,651 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms & Conditions - JobFinder</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-pink: #f0c8cb;
+            --secondary-cream: #f9f3e9;
+            --dark-black: #212529;
+            --light-gray: #6c757d;
+            --white: #f6eded;
+        }
+
+        body {
+            background-color: var(--secondary-cream);
+            color: var(--dark-black);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark-black);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo span {
+            color: var(--primary-pink);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-right: 25px;
+            position: relative;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-black);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-pink);
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            padding: 10px 0;
+            min-width: 180px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: block;
+            padding: 8px 20px;
+            text-decoration: none;
+            color: var(--dark-black);
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--primary-pink);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+
+        /* Hero Section */
+        .page-hero {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-cream) 100%);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark-black);
+        }
+
+        .page-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--light-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--dark-black);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-pink);
+            color: var(--dark-black);
+        }
+
+        /* Terms Section */
+        .terms {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-black);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--light-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .terms-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .terms-section {
+            margin-bottom: 40px;
+        }
+
+        .terms-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-black);
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-pink);
+        }
+
+        .terms-section p {
+            margin-bottom: 15px;
+            color: var(--light-gray);
+        }
+
+        .terms-section ul {
+            margin: 15px 0 15px 20px;
+        }
+
+        .terms-section li {
+            margin-bottom: 10px;
+            color: var(--light-gray);
+        }
+
+        .last-updated {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-style: italic;
+            color: var(--light-gray);
+        }
+
+        /* Table of Contents */
+        .toc {
+            background-color: var(--primary-pink);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            margin-bottom: 15px;
+            color: var(--dark-black);
+        }
+
+        .toc ul {
+            list-style-type: none;
+            margin: 0;
+        }
+
+        .toc li {
+            margin-bottom: 8px;
+        }
+
+        .toc a {
+            color: var(--dark-black);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .toc a:hover {
+            color: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-black);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--primary-pink);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-pink);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .terms-content {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 80%;
+                height: 100vh;
+                transition: 0.3s;
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background-color: transparent;
+                padding: 10px 0 10px 20px;
+                display: none;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .page-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .page-hero p {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .page-hero {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .terms-content {
+                padding: 25px;
+            }
+
+            .toc {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Job<span>HUP</span></a>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="find job.html" class="nav-link">Find Job</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="employers.html" class="nav-link">Employers</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="candidates.html" class="nav-link">Candidates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="blog.html" class="nav-link">Blog</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="about.html" class="dropdown-item">About</a></li>
+                            <li><a href="pricing.html" class="dropdown-item">Pricing</a></li>
+                            <li><a href="faq.html" class="dropdown-item">FAQ</a></li>
+                            <li><a href="terms.html" class="dropdown-item">Terms</a></li>
+                            <li><a href="contact.html" class="dropdown-item">Contact</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Terms & Conditions</h1>
+            <p>Please read these terms and conditions carefully before using our website and services.</p>
+        </div>
+    </section>
+
+    <!-- Terms Section -->
+    <section class="terms">
+        <div class="container">
+            <div class="section-title">
+                <h2>Legal Agreement</h2>
+                <p>By accessing or using JobFinder, you agree to be bound by these terms and conditions.</p>
+            </div>
+            
+            <div class="terms-content">
+                <div class="toc">
+                    <h3>Table of Contents</h3>
+                    <ul>
+                        <li><a href="#acceptance">1. Acceptance of Terms</a></li>
+                        <li><a href="#accounts">2. User Accounts</a></li>
+                        <li><a href="#jobseekers">3. Job Seeker Responsibilities</a></li>
+                        <li><a href="#employers">4. Employer Responsibilities</a></li>
+                        <li><a href="#content">5. User Content</a></li>
+                        <li><a href="#privacy">6. Privacy Policy</a></li>
+                        <li><a href="#intellectual">7. Intellectual Property</a></li>
+                        <li><a href="#termination">8. Termination</a></li>
+                        <li><a href="#liability">9. Limitation of Liability</a></li>
+                        <li><a href="#changes">10. Changes to Terms</a></li>
+                    </ul>
+                </div>
+                
+                <div class="terms-section" id="acceptance">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By accessing or using the JobFinder website, mobile application, or any other services provided by JobFinder (collectively, the "Service"), you agree to be bound by these Terms and Conditions ("Terms"). If you do not agree to these Terms, you may not access or use the Service.</p>
+                    <p>These Terms apply to all visitors, users, and others who access or use the Service. Additional terms may apply to specific services or features, which will be presented to you when you access those services or features.</p>
+                </div>
+                
+                <div class="terms-section" id="accounts">
+                    <h3>2. User Accounts</h3>
+                    <p>To access certain features of the Service, you may be required to create an account. You are responsible for maintaining the confidentiality of your account and password and for restricting access to your computer or device.</p>
+                    <p>You agree to accept responsibility for all activities that occur under your account or password. You must notify us immediately of any breach of security or unauthorized use of your account.</p>
+                    <p>We reserve the right to refuse service, terminate accounts, or remove or edit content in our sole discretion.</p>
+                </div>
+                
+                <div class="terms-section" id="jobseekers">
+                    <h3>3. Job Seeker Responsibilities</h3>
+                    <p>As a job seeker using our Service, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate, current, and complete information in your profile</li>
+                        <li>Use the Service only for lawful purposes and in accordance with these Terms</li>
+                        <li>Not misrepresent your qualifications, experience, or education</li>
+                        <li>Not post any content that is defamatory, obscene, or violates any third-party rights</li>
+                        <li>Not use the Service to harass, threaten, or intimidate other users</li>
+                        <li>Not attempt to gain unauthorized access to any portion of the Service</li>
+                    </ul>
+                </div>
+                
+                <div class="terms-section" id="employers">
+                    <h3>4. Employer Responsibilities</h3>
+                    <p>As an employer using our Service, you agree to:</p>
+                    <ul>
+                        <li>Provide accurate information about your company and job opportunities</li>
+                        <li>Not post jobs that discriminate against applicants based on race, color, religion, sex, national origin, age, disability, or any other characteristic protected by law</li>
+                        <li>Respond to job applications in a timely manner</li>
+                        <li>Not use the Service to collect personal information for purposes other than hiring</li>
+                        <li>Comply with all applicable employment laws and regulations</li>
+                        <li>Not post fake job listings or misrepresent the nature of available positions</li>
+                    </ul>
+                </div>
+                
+                <div class="terms-section" id="content">
+                    <h3>5. User Content</h3>
+                    <p>Our Service allows you to post, link, store, share, and otherwise make available certain information, text, graphics, videos, or other material ("Content"). You are responsible for the Content that you post on or through the Service, including its legality, reliability, and appropriateness.</p>
+                    <p>By posting Content on or through the Service, you represent and warrant that you own the Content or have the right to use it and grant us the license to use, modify, publicly perform, publicly display, reproduce, and distribute such Content on and through the Service.</p>
+                    <p>We reserve the right to remove any Content that violates these Terms or that we determine, in our sole discretion, is otherwise objectionable.</p>
+                </div>
+                
+                <div class="terms-section" id="privacy">
+                    <h3>6. Privacy Policy</h3>
+                    <p>Your privacy is important to us. Please read our Privacy Policy, which explains how we collect, use, and protect your personal information. By using the Service, you consent to the collection and use of your information as described in our Privacy Policy.</p>
+                    <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                </div>
+                
+                <div class="terms-section" id="intellectual">
+                    <h3>7. Intellectual Property</h3>
+                    <p>The Service and its original content, features, and functionality are and will remain the exclusive property of JobFinder and its licensors. The Service is protected by copyright, trademark, and other laws of both the United States and foreign countries.</p>
+                    <p>Our trademarks and trade dress may not be used in connection with any product or service without the prior written consent of JobFinder. Nothing in these Terms gives you a right to use the JobFinder name or any of our trademarks, logos, domain names, and other distinctive brand features.</p>
+                </div>
+                
+                <div class="terms-section" id="termination">
+                    <h3>8. Termination</h3>
+                    <p>We may terminate or suspend your account immediately, without prior notice or liability, for any reason whatsoever, including without limitation if you breach the Terms.</p>
+                    <p>Upon termination, your right to use the Service will immediately cease. If you wish to terminate your account, you may simply discontinue using the Service or contact us to request account deletion.</p>
+                    <p>All provisions of the Terms which by their nature should survive termination shall survive termination, including, without limitation, ownership provisions, warranty disclaimers, indemnity, and limitations of liability.</p>
+                </div>
+                
+                <div class="terms-section" id="liability">
+                    <h3>9. Limitation of Liability</h3>
+                    <p>In no event shall JobFinder, nor its directors, employees, partners, agents, suppliers, or affiliates, be liable for any indirect, incidental, special, consequential, or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from:</p>
+                    <ul>
+                        <li>Your access to or use of or inability to access or use the Service</li>
+                        <li>Any conduct or content of any third party on the Service</li>
+                        <li>Any content obtained from the Service</li>
+                        <li>Unauthorized access, use, or alteration of your transmissions or content</li>
+                    </ul>
+                    <p>This limitation of liability applies whether the alleged liability is based on contract, tort, negligence, strict liability, or any other basis, even if we have been advised of the possibility of such damage.</p>
+                </div>
+                
+                <div class="terms-section" id="changes">
+                    <h3>10. Changes to Terms</h3>
+                    <p>We reserve the right, at our sole discretion, to modify or replace these Terms at any time. If a revision is material, we will try to provide at least 30 days' notice prior to any new terms taking effect. What constitutes a material change will be determined at our sole discretion.</p>
+                    <p>By continuing to access or use our Service after those revisions become effective, you agree to be bound by the revised terms. If you do not agree to the new terms, please stop using the Service.</p>
+                </div>
+                
+                <div class="last-updated">
+                    <p>Last updated: October 15, 2023</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>JobFinder</h3>
+                    <p>Connecting talent with opportunity since 2015. Your dream job is just a click away.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="find job.html">Find Job</a></li>
+                        <li><a href="employers.html">Employers</a></li>
+                        <li><a href="candidates.html">Candidates</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="candidates.html">Terms & Conditions</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Job Street, Career City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@jobfinder.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 JobFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        const dropdowns = document.querySelectorAll('.dropdown');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        }));
+
+        // Dropdown toggle for mobile
+        dropdowns.forEach(dropdown => {
+            const link = dropdown.querySelector('.nav-link');
+            
+            link.addEventListener('click', (e) => {
+                if (window.innerWidth <= 768) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Smooth scrolling for table of contents links
+        document.querySelectorAll('.toc a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
